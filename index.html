@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Golos Text',-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+    [data-theme="light"]{--bg:#f2efe8;--panel:#fbfaf7;--panel-2:#f5f1ea;--line:#e2dcd1;--line-soft:#ece7de;--txt:#1c1a17;--txt-dim:#6b655c;--txt-mute:#9a9283;--acc:#2f7d76;--acc-soft:#2f7d7614;--msk:#b4552f;--msk-soft:#b4552f14;--ok:#5b8c3e;--ok-soft:#5b8c3e1a;--warn:#bd852a;--warn-soft:#bd852a1a;--dgr:#b03a34;--dgr-soft:#b03a341a}
+    [data-theme="dark"]{--bg:#16140f;--panel:#1f1d17;--panel-2:#272419;--line:#38332a;--line-soft:#2c2921;--txt:#f0ebe0;--txt-dim:#aaa393;--txt-mute:#7d7666;--acc:#4fb3a6;--acc-soft:#4fb3a61f;--msk:#d97a4d;--msk-soft:#d97a4d1f;--ok:#8bbb5a;--ok-soft:#8bbb5a1f;--warn:#e0ad4a;--warn-soft:#e0ad4a1f;--dgr:#d9615a;--dgr-soft:#d9615a1f}
+    a{color:var(--acc);text-decoration:none}
+    a:hover{color:var(--msk)}
+    ::-webkit-scrollbar{width:10px;height:10px}
+    ::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px;border:3px solid transparent;background-clip:content-box}
+    ::-webkit-scrollbar-track{background:transparent}
+    @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @keyframes popin{from{opacity:0;transform:scale(.97) translateY(10px)}to{opacity:1;transform:none}}
+  </style>
+</helmet>
+
+<div data-theme="{{ theme }}" style="display:grid;grid-template-columns:254px 1fr;height:100vh;background:var(--bg);color:var(--txt);font-size:14px;overflow:hidden">
+
+  <aside style="background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 14px 14px;overflow-y:auto">
+    <div style="display:flex;align-items:center;gap:12px;padding:2px 8px 22px">
+      <div style="width:38px;height:38px;border-radius:11px;flex:0 0 38px;background:var(--acc);display:grid;place-items:center;position:relative;overflow:hidden">
+        <div style="width:14px;height:14px;background:#fbfaf7;transform:rotate(45deg)"></div>
+        <div style="position:absolute;right:0;top:0;width:12px;height:38px;background:var(--msk);opacity:.85"></div>
+      </div>
+      <div>
+        <div style="font-size:15px;font-weight:600;letter-spacing:-.2px">СтройКонтроль</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.08em;color:var(--txt-mute);text-transform:uppercase;margin-top:2px">МО · ЛО — учёт строек</div>
+      </div>
+    </div>
+
+    <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="3">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--txt-mute);padding:14px 10px 8px">{{ g.label }}</div>
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+          <div onClick="{{ it.go }}" style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;cursor:pointer;font-weight:500;user-select:none;background:{{ it.bg }};color:{{ it.fg }};box-shadow:{{ it.ring }}" style-hover="background:var(--panel-2)">
+            <span style="width:6px;height:6px;border-radius:2px;background:{{ it.dot }}"></span>
+            <span>{{ it.name }}</span>
+            <sc-if value="{{ it.badge }}" hint-placeholder-val="{{ false }}">
+              <span style="margin-left:auto;font-size:10.5px;background:var(--dgr);color:#fff;padding:1px 7px;border-radius:20px;font-weight:600">{{ it.badge }}</span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </sc-for>
+
+    <div style="margin-top:auto;border-top:1px solid var(--line-soft);padding-top:14px;display:flex;align-items:center;gap:11px">
+      <div style="width:34px;height:34px;border-radius:10px;background:var(--msk-soft);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--msk)">РП</div>
+      <div>
+        <div style="font-size:13px;font-weight:600">Роман П.</div>
+        <div style="font-size:11px;color:var(--txt-mute)">Директор по закупкам</div>
+      </div>
+    </div>
+  </aside>
+
+  <div style="display:flex;flex-direction:column;overflow:hidden">
+    <header style="flex:0 0 68px;height:68px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;align-items:center;gap:16px;padding:0 22px">
+      <div>
+        <h1 style="font-size:18px;font-weight:600;letter-spacing:-.4px;margin:0">{{ pageTitle }}</h1>
+        <div style="font-size:12px;color:var(--txt-mute);margin-top:3px">{{ pageCrumb }}</div>
+      </div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end">
+        <input value="{{ q }}" onChange="{{ onSearch }}" placeholder="Поиск по объектам и клиентам" style="background:var(--panel-2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 13px;width:250px;font-family:inherit;font-size:13px;outline:none">
+        <button onClick="{{ toggleTheme }}" style="background:var(--panel-2);border:1px solid var(--line);color:var(--txt-dim);border-radius:10px;padding:9px 12px;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:500" style-hover="border-color:var(--acc);color:var(--acc)">{{ themeLabel }}</button>
+        <button onClick="{{ exportCsv }}" style="background:var(--panel-2);border:1px solid var(--line);color:var(--txt-dim);border-radius:10px;padding:9px 13px;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:500" style-hover="border-color:var(--acc);color:var(--acc)">Экспорт CSV</button>
+        <button onClick="{{ goAi }}" style="background:var(--acc);border:1px solid var(--acc);color:#fff;border-radius:10px;padding:9px 15px;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:600" style-hover="filter:brightness(1.08)">Спросить ИИ</button>
+      </div>
+    </header>
+
+    <div style="flex:1;overflow-y:auto;padding:20px 22px 40px">
+
+      <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:16px">
+        <div style="display:flex;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px">
+          <sc-for list="{{ regionPills }}" as="p" hint-placeholder-count="3">
+            <button onClick="{{ p.go }}" style="display:flex;align-items:center;gap:7px;background:{{ p.bg }};border:none;color:{{ p.fg }};padding:6px 13px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:500">
+              <span style="width:7px;height:7px;border-radius:50%;background:{{ p.dot }}"></span>{{ p.label }}
+            </button>
+          </sc-for>
+        </div>
+        <select value="{{ status }}" onChange="{{ onStatus }}" style="background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:9px 12px;font-family:inherit;font-size:13px;outline:none">
+          <option value="all">Все статусы</option>
+          <option value="active">В работе</option>
+          <option value="done">Сданы</option>
+          <option value="soon">Старт скоро</option>
+        </select>
+        <select value="{{ site }}" onChange="{{ onSite }}" style="background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:9px 12px;font-family:inherit;font-size:13px;outline:none">
+          <option value="all">Все площадки</option>
+          <sc-for list="{{ siteOptions }}" as="s" hint-placeholder-count="4">
+            <option value="{{ s.id }}">{{ s.name }}</option>
+          </sc-for>
+        </select>
+        <div style="margin-left:auto;font-size:12.5px;color:var(--txt-mute)">Показано объектов: <b style="color:var(--txt)">{{ shownCount }}</b> из {{ totalCount }}</div>
+      </div>
+
+      <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <dc-import name="KpiRow" items="{{ kpis }}" hint-size="100%,140px"></dc-import>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <sc-for list="{{ regionTiles }}" as="r" hint-placeholder-count="2">
+              <div style="border:1px solid var(--line);border-radius:16px;padding:18px 20px 0;background:var(--panel);position:relative;overflow:hidden;min-height:186px;display:flex;flex-direction:column">
+                <div style="position:absolute;inset:0 0 auto 0;height:100%;background:{{ r.tint }}"></div>
+                <div style="position:relative;display:flex;align-items:flex-start;gap:12px">
+                  <div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:{{ r.color }}">{{ r.kicker }}</div>
+                    <div style="font-size:19px;font-weight:600;letter-spacing:-.4px;margin-top:7px">{{ r.title }}</div>
+                    <div style="font-size:12.5px;color:var(--txt-mute);margin-top:4px">{{ r.sub }}</div>
+                  </div>
+                  <div style="margin-left:auto;text-align:right">
+                    <div style="font-size:24px;font-weight:600;letter-spacing:-.8px;font-variant-numeric:tabular-nums;color:{{ r.color }}">{{ r.value }}</div>
+                    <div style="font-size:11.5px;color:var(--txt-mute);margin-top:3px">{{ r.valueSub }}</div>
+                  </div>
+                </div>
+                <div style="position:relative;margin-top:auto;display:flex;align-items:flex-end;gap:4px;height:56px;opacity:.55">
+                  <sc-for list="{{ r.skyline }}" as="b" hint-placeholder-count="14">
+                    <div style="flex:1;border-radius:2px 2px 0 0;background:{{ r.color }};height:{{ b.h }}"></div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:14px">
+            <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden">
+              <div style="display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line-soft)">
+                <div>
+                  <div style="font-size:14.5px;font-weight:600;letter-spacing:-.2px">Динамика вложений</div>
+                  <div style="font-size:11.5px;color:var(--txt-mute);margin-top:3px">Накопительный итог по всем стройкам</div>
+                </div>
+                <span style="margin-left:auto;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;background:var(--acc-soft);color:var(--acc)">Всего {{ totalFactMln }}</span>
+              </div>
+              <div style="padding:14px 16px 12px">{{ areaChart }}</div>
+            </div>
+            <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden">
+              <div style="padding:15px 18px;border-bottom:1px solid var(--line-soft)">
+                <div style="font-size:14.5px;font-weight:600;letter-spacing:-.2px">Структура вложений</div>
+                <div style="font-size:11.5px;color:var(--txt-mute);margin-top:3px">По регионам присутствия</div>
+              </div>
+              <div style="padding:16px 18px;display:flex;flex-direction:column;align-items:center;gap:14px">
+                {{ regionDonut }}
+                <div style="display:flex;flex-direction:column;gap:9px;width:100%">
+                  <sc-for list="{{ regionLegend }}" as="l" hint-placeholder-count="2">
+                    <div style="display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--txt-dim)">
+                      <span style="width:9px;height:9px;border-radius:3px;background:{{ l.color }}"></span>{{ l.label }}
+                      <b style="margin-left:auto;color:var(--txt);font-variant-numeric:tabular-nums">{{ l.value }}</b>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden">
+              <div style="padding:15px 18px;border-bottom:1px solid var(--line-soft)">
+                <div style="font-size:14.5px;font-weight:600;letter-spacing:-.2px">Смета против факта</div>
+                <div style="font-size:11.5px;color:var(--txt-mute);margin-top:3px">По каждому объекту, ₽</div>
+              </div>
+              <div style="padding:14px 16px 16px">
+                {{ estimateChart }}
+                <div style="display:flex;gap:18px;font-size:12px;color:var(--txt-dim);margin-top:10px">
+                  <span style="display:flex;align-items:center;gap:7px"><i style="width:9px;height:9px;border-radius:3px;background:var(--line);display:inline-block"></i>Смета</span>
+                  <span style="display:flex;align-items:center;gap:7px"><i style="width:9px;height:9px;border-radius:3px;background:var(--acc);display:inline-block"></i>Факт вложений</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px">
+              <div style="display:flex;align-items:center;gap:11px;margin-bottom:14px">
+                <div style="width:28px;height:28px;border-radius:9px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-size:14px;font-weight:600">AI</div>
+                <div>
+                  <div style="font-size:14px;font-weight:600">ИИ-аналитик</div>
+                  <div style="font-size:11.5px;color:var(--txt-mute)">Приоритетные наблюдения на сегодня</div>
+                </div>
+                <button onClick="{{ goAi }}" style="margin-left:auto;background:var(--panel-2);border:1px solid var(--line);color:var(--txt-dim);border-radius:9px;padding:6px 12px;cursor:pointer;font-family:inherit;font-size:12px" style-hover="border-color:var(--acc);color:var(--acc)">Все выводы</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <sc-for list="{{ topInsights }}" as="i" hint-placeholder-count="4">
+                  <div style="display:flex;gap:11px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)">
+                    <div style="width:4px;flex:0 0 4px;border-radius:3px;background:{{ i.color }}"></div>
+                    <div>
+                      <b style="font-size:13px;font-weight:600;display:block;margin-bottom:4px">{{ i.title }}</b>
+                      <p style="font-size:12.4px;color:var(--txt-dim);line-height:1.6;margin:0;text-wrap:pretty">{{ i.text }}</p>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+
+          <dc-import name="DataTable" title="Ближайшие контрольные даты" sub="Этапы, которые закрываются в ближайшее время" cols="{{ deadlineCols }}" rows="{{ deadlineRows }}" hint-size="100%,320px"></dc-import>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSummary }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <dc-import name="KpiRow" items="{{ kpis }}" hint-size="100%,140px"></dc-import>
+          <dc-import name="DataTable" title="Сводная таблица по стройкам" sub="Вложения, прибыль, налоги и рентабельность" actionLabel="Выгрузить CSV" onAction="{{ exportCsv }}" cols="{{ summaryCols }}" rows="{{ summaryRows }}" foot="{{ summaryFoot }}" hint-size="100%,420px"></dc-import>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px">
+              <div style="font-size:14.5px;font-weight:600;letter-spacing:-.2px">Рентабельность по объектам</div>
+              <div style="font-size:11.5px;color:var(--txt-mute);margin:3px 0 16px">Чистая прибыль факт / себестоимость стройки</div>
+              <sc-for list="{{ roiBars }}" as="b" hint-placeholder-count="8">
+                <div style="margin-bottom:13px">
+                  <div style="display:flex;gap:10px;font-size:12.5px;margin-bottom:6px">
+                    <span>{{ b.label }}</span>
+                    <b style="margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600">{{ b.value }}</b>
+                  </div>
+                  <div style="height:6px;border-radius:6px;background:var(--line-soft);overflow:hidden">
+                    <i style="display:block;height:100%;border-radius:6px;width:{{ b.w }};background:{{ b.color }}"></i>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px">
+              <div style="font-size:14.5px;font-weight:600;letter-spacing:-.2px">Налоговый регистр</div>
+              <div style="font-size:11.5px;color:var(--txt-mute);margin:3px 0 16px">УСН 6 % с выручки и комиссии, вычеты — 35 %</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;margin-bottom:18px">
+                <sc-for list="{{ taxKv }}" as="i" hint-placeholder-count="3">
+                  <div style="background:var(--panel);padding:13px 14px">
+                    <small style="display:block;font-size:11px;color:var(--txt-mute);margin-bottom:6px">{{ i.k }}</small>
+                    <b style="font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums;color:{{ i.color }}">{{ i.v }}</b>
+                  </div>
+                </sc-for>
+              </div>
+              <sc-for list="{{ taxBars }}" as="b" hint-placeholder-count="8">
+                <div style="margin-bottom:13px">
+                  <div style="display:flex;gap:10px;font-size:12.5px;margin-bottom:6px">
+                    <span>{{ b.label }}</span>
+                    <b style="margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600">{{ b.value }}</b>
+                  </div>
+                  <div style="height:6px;border-radius:6px;background:var(--line-soft);overflow:hidden">
+                    <i style="display:block;height:100%;border-radius:6px;width:{{ b.w }};background:{{ b.color }}"></i>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isFinance }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <dc-import name="KpiRow" items="{{ kpis }}" hint-size="100%,140px"></dc-import>
+          <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:14px">
+            <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden">
+              <div style="padding:15px 18px;border-bottom:1px solid var(--line-soft)">
+                <div style="font-size:14.5px;font-weight:600;letter-spacing:-.2px">Смета / факт / остаток по объектам</div>
+                <div style="font-size:11.5px;color:var(--txt-mute);margin-top:3px">Контроль освоения бюджета</div>
+              </div>
+              <div style="padding:14px 16px 16px">
+                {{ financeChart }}
+                <div style="display:flex;gap:18px;font-size:12px;color:var(--txt-dim);margin-top:10px">
+                  <span style="display:flex;align-items:center;gap:7px"><i style="width:9px;height:9px;border-radius:3px;background:var(--line);display:inline-block"></i>Смета</span>
+                  <span style="display:flex;align-items:center;gap:7px"><i style="width:9px;height:9px;border-radius:3px;background:var(--acc);display:inline-block"></i>Факт</span>
+                  <span style="display:flex;align-items:center;gap:7px"><i style="width:9px;height:9px;border-radius:3px;background:var(--warn);display:inline-block"></i>Остаток</span>
+                </div>
+              </div>
+            </div>
+            <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px">
+              <div style="font-size:14.5px;font-weight:600;letter-spacing:-.2px">Экономика портфеля</div>
+              <div style="font-size:11.5px;color:var(--txt-mute);margin:3px 0 16px">От выручки до чистой прибыли</div>
+              <sc-for list="{{ flowBars }}" as="b" hint-placeholder-count="5">
+                <div style="margin-bottom:13px">
+                  <div style="display:flex;gap:10px;font-size:12.5px;margin-bottom:6px">
+                    <span>{{ b.label }}</span>
+                    <b style="margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600">{{ b.value }}</b>
+                  </div>
+                  <div style="height:6px;border-radius:6px;background:var(--line-soft);overflow:hidden">
+                    <i style="display:block;height:100%;border-radius:6px;width:{{ b.w }};background:{{ b.color }}"></i>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="margin-top:6px;padding-top:14px;border-top:1px solid var(--line-soft);display:flex;align-items:center">
+                <span style="color:var(--txt-dim);font-size:12.5px">Средняя рентабельность стройки</span>
+                <b style="margin-left:auto;font-size:18px;color:var(--ok)">{{ roiText }}</b>
+              </div>
+            </div>
+          </div>
+          <dc-import name="DataTable" title="Реестр сделок и комиссий" sub="Ипотечные сделки, комиссии за услугу и прибыль по объектам" cols="{{ dealCols }}" rows="{{ dealRows }}" foot="{{ dealFoot }}" hint-size="100%,420px"></dc-import>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isObjects }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <dc-import name="DataTable" title="Реестр строек" sub="Даты, вложения, этапы и готовность" cols="{{ objCols }}" rows="{{ objRows }}" hint-size="100%,420px"></dc-import>
+          <div style="font-size:15px;font-weight:600;letter-spacing:-.2px;margin-top:6px">Карточки объектов</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+            <sc-for list="{{ objCards }}" as="o" hint-placeholder-count="6">
+              <div onClick="{{ o.open }}" style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer" style-hover="border-color:var(--acc)">
+                <div style="display:flex;align-items:flex-start;gap:10px">
+                  <div>
+                    <b style="font-size:14px;font-weight:600">{{ o.name }}</b>
+                    <div style="font-size:11.5px;color:var(--txt-mute);margin-top:3px">{{ o.meta }}</div>
+                  </div>
+                  <span style="margin-left:auto;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ o.chipBg }};color:{{ o.chipFg }}">{{ o.status }}</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;margin:14px 0 13px">
+                  <sc-for list="{{ o.kv }}" as="i" hint-placeholder-count="4">
+                    <div style="background:var(--panel);padding:11px 13px">
+                      <small style="display:block;font-size:11px;color:var(--txt-mute);margin-bottom:5px">{{ i.k }}</small>
+                      <b style="font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:{{ i.color }}">{{ i.v }}</b>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="display:flex;font-size:12px;color:var(--txt-dim);margin-bottom:7px">
+                  <span>{{ o.stage }}</span>
+                  <b style="margin-left:auto;color:var(--txt)">{{ o.progress }}</b>
+                </div>
+                <div style="height:6px;border-radius:6px;background:var(--line-soft);overflow:hidden">
+                  <i style="display:block;height:100%;border-radius:6px;width:{{ o.barW }};background:{{ o.barColor }}"></i>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSites }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <dc-import name="KpiRow" items="{{ kpis }}" hint-size="100%,140px"></dc-import>
+          <div style="font-size:15px;font-weight:600;letter-spacing:-.2px;margin-top:6px">Площадки: что сделано и что нет</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <sc-for list="{{ siteCards }}" as="s" hint-placeholder-count="4">
+              <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px">
+                <div style="display:flex;align-items:flex-start;gap:12px">
+                  <div style="width:42px;height:42px;flex:0 0 42px;border-radius:12px;display:grid;place-items:center;background:{{ s.tint }};color:{{ s.color }};font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500">{{ s.code }}</div>
+                  <div style="flex:1">
+                    <b style="font-size:14.5px;font-weight:600">{{ s.name }}</b>
+                    <div style="font-size:11.5px;color:var(--txt-mute);margin-top:3px">{{ s.address }}</div>
+                  </div>
+                  <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap;background:{{ s.chipBg }};color:{{ s.chipFg }}">{{ s.ready }}</span>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden">
+                  <sc-for list="{{ s.kv }}" as="i" hint-placeholder-count="3">
+                    <div style="background:var(--panel);padding:11px 13px">
+                      <small style="display:block;font-size:11px;color:var(--txt-mute);margin-bottom:5px">{{ i.k }}</small>
+                      <b style="font-size:14px;font-weight:600;font-variant-numeric:tabular-nums">{{ i.v }}</b>
+                    </div>
+                  </sc-for>
+                </div>
+                <div>
+                  <div style="display:flex;font-size:12px;color:var(--txt-dim);margin-bottom:6px">
+                    <span>Готовность инфраструктуры</span><b style="margin-left:auto;color:var(--txt)">{{ s.readyPct }}</b>
+                  </div>
+                  <div style="height:6px;border-radius:6px;background:var(--line-soft);overflow:hidden">
+                    <i style="display:block;height:100%;border-radius:6px;width:{{ s.readyW }};background:{{ s.color }}"></i>
+                  </div>
+                </div>
+                <div>
+                  <sc-for list="{{ s.tasks }}" as="t" hint-placeholder-count="7">
+                    <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line-soft);font-size:12.7px">
+                      <span style="width:17px;height:17px;flex:0 0 17px;border-radius:5px;border:1.5px solid {{ t.boxBorder }};background:{{ t.boxBg }};display:grid;place-items:center;color:#fff;font-size:10px;line-height:1">{{ t.mark }}</span>
+                      <span style="color:{{ t.color }}">{{ t.name }}</span>
+                      <span style="margin-left:auto;font-size:11px;color:var(--txt-mute)">{{ t.when }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="border-top:1px solid var(--line-soft);padding-top:12px">
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-mute);margin-bottom:9px">Объекты на площадке</div>
+                  <sc-for list="{{ s.objects }}" as="o" hint-placeholder-count="2">
+                    <div onClick="{{ o.open }}" style="display:flex;align-items:center;gap:10px;padding:5px 0;cursor:pointer;font-size:12.7px" style-hover="color:var(--acc)">
+                      <span style="width:7px;height:7px;border-radius:50%;background:{{ o.dot }}"></span>
+                      <span>{{ o.name }}</span>
+                      <span style="margin-left:auto;font-size:11px;color:var(--txt-mute)">{{ o.progress }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <dc-import name="DataTable" title="Открытые работы по всем площадкам" sub="Подготовка территорий и инженерные подключения" cols="{{ taskCols }}" rows="{{ taskRows }}" hint-size="100%,380px"></dc-import>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isInvestors }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <dc-import name="KpiRow" items="{{ kpis }}" hint-size="100%,140px"></dc-import>
+          <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:14px">
+            <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden">
+              <div style="padding:15px 18px;border-bottom:1px solid var(--line-soft)">
+                <div style="font-size:14.5px;font-weight:600;letter-spacing:-.2px">Структура финансирования</div>
+                <div style="font-size:11.5px;color:var(--txt-mute);margin-top:3px">Кто вложил в стройки</div>
+              </div>
+              <div style="padding:18px;display:flex;flex-direction:column;align-items:center;gap:16px">
+                {{ investorDonut }}
+                <div style="display:flex;flex-direction:column;gap:10px;width:100%">
+                  <sc-for list="{{ investorLegend }}" as="l" hint-placeholder-count="4">
+                    <div style="display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--txt-dim)">
+                      <span style="width:9px;height:9px;border-radius:3px;background:{{ l.color }}"></span>{{ l.label }}
+                      <b style="margin-left:auto;color:var(--txt);font-variant-numeric:tabular-nums">{{ l.value }}</b>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+            <dc-import name="DataTable" title="Вложения по объектам" sub="Детализация по каждому инвестору" cols="{{ invCols }}" rows="{{ invRows }}" hint-size="100%,420px"></dc-import>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isAi }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <dc-import name="KpiRow" items="{{ kpis }}" hint-size="100%,140px"></dc-import>
+          <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start">
+            <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px">
+              <div style="display:flex;align-items:center;gap:11px;margin-bottom:16px">
+                <div style="width:28px;height:28px;border-radius:9px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-size:14px;font-weight:600">AI</div>
+                <div>
+                  <div style="font-size:14px;font-weight:600">Выводы и рекомендации</div>
+                  <div style="font-size:11.5px;color:var(--txt-mute)">{{ aiStamp }}</div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:14px">
+                <sc-for list="{{ allInsights }}" as="i" hint-placeholder-count="8">
+                  <div style="display:flex;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line-soft)">
+                    <div style="width:4px;flex:0 0 4px;border-radius:3px;background:{{ i.color }}"></div>
+                    <div>
+                      <b style="font-size:13px;font-weight:600;display:block;margin-bottom:4px">{{ i.title }}</b>
+                      <p style="font-size:12.4px;color:var(--txt-dim);line-height:1.6;margin:0;text-wrap:pretty">{{ i.text }}</p>
+                      <sc-if value="{{ i.hasObj }}" hint-placeholder-val="{{ false }}">
+                        <span onClick="{{ i.open }}" style="font-size:11.5px;color:var(--acc);cursor:pointer;margin-top:6px;display:inline-block;font-weight:500">Открыть карточку объекта →</span>
+                      </sc-if>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;height:560px">
+              <div style="padding:15px 18px;border-bottom:1px solid var(--line-soft)">
+                <div style="font-size:14.5px;font-weight:600;letter-spacing:-.2px">Диалог с ассистентом</div>
+                <div style="font-size:11.5px;color:var(--txt-mute);margin-top:3px">Вопросы к данным на естественном языке</div>
+              </div>
+              <div style="flex:1;min-height:0;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:13px">
+                <sc-for list="{{ chat }}" as="m" hint-placeholder-count="2">
+                  <div style="flex:0 0 auto;max-width:82%;align-self:{{ m.align }};background:{{ m.bg }};color:{{ m.fg }};border:1px solid {{ m.border }};padding:11px 14px;border-radius:14px;font-size:13px;line-height:1.6">
+                    <div style="text-wrap:pretty">{{ m.text }}</div>
+                    <sc-if value="{{ m.hasRows }}" hint-placeholder-val="{{ false }}">
+                      <div style="margin-top:9px;display:flex;flex-direction:column;gap:6px">
+                        <sc-for list="{{ m.rows }}" as="r" hint-placeholder-count="2">
+                          <div style="display:flex;gap:12px;font-size:12.5px">
+                            <span>{{ r.k }}</span><b style="margin-left:auto;font-variant-numeric:tabular-nums">{{ r.v }}</b>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;padding:0 18px 12px">
+                <sc-for list="{{ suggestions }}" as="s" hint-placeholder-count="5">
+                  <button onClick="{{ s.ask }}" style="background:var(--panel-2);border:1px solid var(--line);color:var(--txt-dim);padding:6px 12px;border-radius:20px;font-size:12px;cursor:pointer;font-family:inherit" style-hover="border-color:var(--acc);color:var(--acc)">{{ s.text }}</button>
+                </sc-for>
+              </div>
+              <div style="border-top:1px solid var(--line);padding:12px 14px;display:flex;gap:8px">
+                <input value="{{ chatInput }}" onChange="{{ onChatInput }}" onKeyDown="{{ onChatKey }}" placeholder="Например: сколько прибыли по объектам в Ленобласти?" style="flex:1;background:var(--panel-2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:13px;outline:none">
+                <button onClick="{{ sendChat }}" style="background:var(--acc);border:none;color:#fff;border-radius:10px;padding:9px 16px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600">Спросить</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;background:#0b0906cc;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:60;padding:32px">
+      <div onClick="{{ stop }}" style="background:var(--panel);border:1px solid var(--line);border-radius:20px;width:900px;max-width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;animation:popin .22s cubic-bezier(.2,.9,.3,1.2)">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:14px">
+          <div>
+            <h2 style="font-size:18px;font-weight:600;letter-spacing:-.4px;margin:0">{{ modal.name }}</h2>
+            <div style="color:var(--txt-mute);font-size:12.5px;margin-top:4px">{{ modal.meta }}</div>
+          </div>
+          <span style="align-self:center;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;background:{{ modal.chipBg }};color:{{ modal.chipFg }}">{{ modal.status }}</span>
+          <button onClick="{{ closeModal }}" style="margin-left:auto;background:none;border:none;color:var(--txt-mute);cursor:pointer;font-size:20px;line-height:1;padding:4px 8px" style-hover="color:var(--txt)">✕</button>
+        </div>
+        <div style="overflow-y:auto;padding:20px 24px 26px;display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ modal.kvGroups }}" as="g" hint-placeholder-count="3">
+            <div style="flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden">
+              <sc-for list="{{ g.items }}" as="i" hint-placeholder-count="4">
+                <div style="background:var(--panel);padding:12px 14px">
+                  <small style="display:block;font-size:11px;color:var(--txt-mute);margin-bottom:5px">{{ i.k }}</small>
+                  <b style="font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums;color:{{ i.color }}">{{ i.v }}</b>
+                  <sc-if value="{{ i.sub }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-size:12px;color:var(--txt-mute);margin-top:3px">{{ i.sub }}</div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+
+          <div style="flex:0 0 auto;display:flex;align-items:center;margin-top:10px">
+            <b style="font-size:14.5px;font-weight:600">График этапов</b>
+            <span style="margin-left:auto;font-size:12.5px;color:var(--txt-dim)">Готовность объекта: <b style="color:var(--txt)">{{ modal.progress }}</b></span>
+          </div>
+          <div style="flex:0 0 auto;height:6px;border-radius:6px;background:var(--line-soft);overflow:hidden">
+            <i style="display:block;height:100%;border-radius:6px;width:{{ modal.progressW }};background:var(--acc)"></i>
+          </div>
+
+          <div style="flex:0 0 auto;display:flex;flex-direction:column;gap:2px;margin-top:6px">
+            <sc-for list="{{ modal.stages }}" as="s" hint-placeholder-count="7">
+              <div style="display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line-soft)">
+                <span style="width:10px;height:10px;flex:0 0 10px;border-radius:50%;margin-top:5px;background:{{ s.dot }};box-shadow:{{ s.ring }}"></span>
+                <div style="flex:1">
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <b style="font-weight:600;font-size:13px">{{ s.name }}</b>
+                    <sc-if value="{{ s.hasChip }}" hint-placeholder-val="{{ false }}">
+                      <span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:{{ s.chipBg }};color:{{ s.chipFg }}">{{ s.chip }}</span>
+                    </sc-if>
+                    <span style="margin-left:auto;font-variant-numeric:tabular-nums;font-size:12.5px;color:{{ s.moneyColor }}">{{ s.money }}</span>
+                  </div>
+                  <div style="font-size:11.5px;color:var(--txt-mute);margin-top:4px">{{ s.dates }}</div>
+                  <sc-if value="{{ s.hasBar }}" hint-placeholder-val="{{ false }}">
+                    <div style="height:6px;border-radius:6px;background:var(--line-soft);overflow:hidden;margin-top:7px;max-width:340px">
+                      <i style="display:block;height:100%;border-radius:6px;width:{{ s.barW }};background:{{ s.barColor }}"></i>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <b style="flex:0 0 auto;font-size:14.5px;font-weight:600;margin-top:12px">Финансирование объекта</b>
+          <sc-for list="{{ modal.investors }}" as="b" hint-placeholder-count="2">
+            <div style="flex:0 0 auto;margin-bottom:6px">
+              <div style="display:flex;gap:10px;font-size:12.5px;margin-bottom:6px">
+                <span>{{ b.label }}</span>
+                <b style="margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600">{{ b.value }}</b>
+              </div>
+              <div style="height:6px;border-radius:6px;background:var(--line-soft);overflow:hidden">
+                <i style="display:block;height:100%;border-radius:6px;width:{{ b.w }};background:{{ b.color }}"></i>
+              </div>
+            </div>
+          </sc-for>
+
+          <div style="flex:0 0 auto;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--acc-soft)">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+              <div style="width:26px;height:26px;border-radius:8px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600">AI</div>
+              <b style="font-size:13.5px;font-weight:600">Оценка ИИ по объекту</b>
+            </div>
+            <p style="font-size:12.8px;color:var(--txt-dim);line-height:1.65;margin:0;text-wrap:pretty">{{ modal.aiText }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const TODAY = new Date('2026-08-18T00:00:00');
+const TAX_RATE = 0.06, TAX_CREDIT_RATE = 0.35;
+const MONTHS = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const STAGE_TEMPLATE = [
+  { name: 'Подготовка участка, геодезия', share: 0.06, weeks: 2 },
+  { name: 'Фундамент', share: 0.18, weeks: 4 },
+  { name: 'Коробка: стены, перекрытия', share: 0.22, weeks: 6 },
+  { name: 'Кровля', share: 0.12, weeks: 3 },
+  { name: 'Тепловой контур: окна, двери', share: 0.10, weeks: 3 },
+  { name: 'Инженерные сети', share: 0.14, weeks: 4 },
+  { name: 'Чистовая отделка и сдача', share: 0.18, weeks: 5 }
+];
+const addDays = (iso, days) => { const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10); };
+function buildStages(start, estimate, done, currentPct, dev) {
+  let cursor = start;
+  return STAGE_TEMPLATE.map((t, i) => {
+    const from = cursor, to = addDays(cursor, t.weeks * 7); cursor = to;
+    const plan = Math.round(estimate * t.share);
+    let fact = 0, status = 'plan', pct = 0;
+    if (i < done) { fact = Math.round(plan * (dev[i] ?? 1)); status = 'done'; pct = 1; }
+    else if (i === done) { fact = Math.round(plan * currentPct); status = 'active'; pct = currentPct; }
+    return { name: t.name, dateFrom: from, dateTo: to, plan, fact, status, pct };
+  });
+}
+const RAW = [
+  { id:'OB-101', name:'Лесная Поляна, уч. 14', type:'Каркасный, 128 м²', region:'Московская обл.', district:'Истринский р-н', site:'SITE-1', client:'Смирнов А. В.', bank:'Сбербанк', manager:'Ковалёв Д.', dealDate:'2026-01-15', start:'2026-02-02', estimate:6800000, mortgage:8640000, commission:432000, investors:[{name:'Инвестор «Ольхов К.»',sum:4500000},{name:'Собственные средства',sum:1200000}], done:5, pct:0.55, dev:[1.02,1.06,0.98,1.0,1.04] },
+  { id:'OB-102', name:'Лесная Поляна, уч. 21', type:'Газобетон, 145 м²', region:'Московская обл.', district:'Истринский р-н', site:'SITE-1', client:'Гаврилова Е. С.', bank:'ВТБ', manager:'Ковалёв Д.', dealDate:'2026-02-08', start:'2026-03-01', estimate:7950000, mortgage:10100000, commission:505000, investors:[{name:'Инвестор «Ольхов К.»',sum:5000000}], done:3, pct:0.40, dev:[1.0,1.09,1.03] },
+  { id:'OB-103', name:'Сосновый Бор, уч. 7', type:'Каркасный, 110 м²', region:'Ленинградская обл.', district:'Всеволожский р-н', site:'SITE-2', client:'Дементьев И. И.', bank:'Альфа-Банк', manager:'Рыжова М.', dealDate:'2025-11-20', start:'2025-12-10', estimate:5900000, mortgage:7500000, commission:375000, investors:[{name:'Инвестор «Соколов П.»',sum:3800000},{name:'Собственные средства',sum:1500000}], done:7, pct:1, dev:[1.0,1.01,1.04,0.97,1.02,1.05,1.0] },
+  { id:'OB-104', name:'Сосновый Бор, уч. 11', type:'Газобетон, 132 м²', region:'Ленинградская обл.', district:'Всеволожский р-н', site:'SITE-2', client:'Афанасьев Р. К.', bank:'Сбербанк', manager:'Рыжова М.', dealDate:'2026-03-04', start:'2026-03-25', estimate:7200000, mortgage:9150000, commission:457500, investors:[{name:'Инвестор «Соколов П.»',sum:4200000}], done:2, pct:0.70, dev:[1.05,1.12] },
+  { id:'OB-105', name:'Заречье, уч. 3', type:'Каркасный, 96 м²', region:'Московская обл.', district:'Наро-Фоминский р-н', site:'SITE-3', client:'Белова О. Н.', bank:'ВТБ', manager:'Ковалёв Д.', dealDate:'2026-04-12', start:'2026-05-05', estimate:5100000, mortgage:6480000, commission:324000, investors:[{name:'Инвестор «Мельник А.»',sum:3000000}], done:1, pct:0.35, dev:[1.0] },
+  { id:'OB-106', name:'Заречье, уч. 9', type:'Газобетон, 158 м²', region:'Московская обл.', district:'Наро-Фоминский р-н', site:'SITE-3', client:'Тарасов В. Л.', bank:'Сбербанк', manager:'Никитина А.', dealDate:'2026-05-19', start:'2026-06-08', estimate:8600000, mortgage:10920000, commission:546000, investors:[{name:'Инвестор «Мельник А.»',sum:5500000},{name:'Собственные средства',sum:900000}], done:0, pct:0.60, dev:[] },
+  { id:'OB-107', name:'Ладожский, уч. 5', type:'Каркасный, 118 м²', region:'Ленинградская обл.', district:'Кировский р-н', site:'SITE-4', client:'Юсупов М. Т.', bank:'Альфа-Банк', manager:'Рыжова М.', dealDate:'2026-02-26', start:'2026-03-16', estimate:6350000, mortgage:8070000, commission:403500, investors:[{name:'Инвестор «Соколов П.»',sum:4000000}], done:4, pct:0.25, dev:[0.98,1.03,1.08,1.01] },
+  { id:'OB-108', name:'Ладожский, уч. 12', type:'Газобетон, 140 м²', region:'Ленинградская обл.', district:'Кировский р-н', site:'SITE-4', client:'Кузнецова Н. П.', bank:'ВТБ', manager:'Никитина А.', dealDate:'2026-06-02', start:'2026-06-22', estimate:7400000, mortgage:9400000, commission:470000, investors:[{name:'Инвестор «Ольхов К.»',sum:4800000}], done:0, pct:0.15, dev:[] }
+];
+const SITES = [
+  { id:'SITE-1', name:'КП «Лесная Поляна»', region:'Московская обл.', address:'Истринский р-н, д. Ябедино', plots:24, ours:2, tasks:[
+    {name:'Межевание и постановка на кадастр',done:true,date:'2025-12-05'},{name:'Подъездная дорога (щебень)',done:true,date:'2026-01-20'},{name:'Электричество 15 кВт, ТУ',done:true,date:'2026-02-14'},{name:'Скважина на воду',done:true,date:'2026-03-02'},{name:'Септик / канализация',done:false,date:'2026-09-15'},{name:'Газификация (заявка в облгаз)',done:false,date:'2026-11-30'},{name:'Ограждение периметра',done:false,date:'2026-10-10'}] },
+  { id:'SITE-2', name:'КП «Сосновый Бор»', region:'Ленинградская обл.', address:'Всеволожский р-н, пос. Керро', plots:18, ours:2, tasks:[
+    {name:'Межевание и постановка на кадастр',done:true,date:'2025-09-11'},{name:'Подъездная дорога (асфальт)',done:true,date:'2025-10-30'},{name:'Электричество 15 кВт, ТУ',done:true,date:'2025-11-15'},{name:'Скважина на воду',done:true,date:'2025-12-01'},{name:'Септик / канализация',done:true,date:'2026-02-20'},{name:'Газификация',done:true,date:'2026-04-18'},{name:'Ограждение периметра',done:true,date:'2026-05-05'}] },
+  { id:'SITE-3', name:'КП «Заречье»', region:'Московская обл.', address:'Наро-Фоминский р-н, с. Атепцево', plots:31, ours:2, tasks:[
+    {name:'Межевание и постановка на кадастр',done:true,date:'2026-03-10'},{name:'Подъездная дорога (щебень)',done:true,date:'2026-04-22'},{name:'Электричество 15 кВт, ТУ',done:false,date:'2026-08-30'},{name:'Скважина на воду',done:false,date:'2026-09-12'},{name:'Септик / канализация',done:false,date:'2026-10-25'},{name:'Газификация',done:false,date:'2027-03-01'},{name:'Ограждение периметра',done:false,date:'2026-11-15'}] },
+  { id:'SITE-4', name:'КП «Ладожский»', region:'Ленинградская обл.', address:'Кировский р-н, пос. Синявино', plots:22, ours:2, tasks:[
+    {name:'Межевание и постановка на кадастр',done:true,date:'2026-01-14'},{name:'Подъездная дорога (щебень)',done:true,date:'2026-02-28'},{name:'Электричество 15 кВт, ТУ',done:true,date:'2026-04-03'},{name:'Скважина на воду',done:false,date:'2026-08-20'},{name:'Септик / канализация',done:false,date:'2026-09-30'},{name:'Газификация',done:false,date:'2027-01-20'},{name:'Ограждение периметра',done:false,date:'2026-12-05'}] }
+];
+const OBJECTS = RAW.map(o => {
+  const stages = buildStages(o.start, o.estimate, o.done, o.pct, o.dev);
+  const fact = stages.reduce((s, x) => s + x.fact, 0);
+  const rest = Math.max(0, o.estimate - fact);
+  const progress = stages.reduce((s, x) => s + (x.plan / o.estimate) * x.pct, 0);
+  const active = stages.find(s => s.status === 'active') || stages[stages.length - 1];
+  const finishDate = stages[stages.length - 1].dateTo;
+  const revenue = o.mortgage, profitPlan = revenue - o.estimate;
+  const earnedPlan = stages.reduce((s, x) => s + x.plan * x.pct, 0);
+  const overrun = Math.round(fact - earnedPlan);
+  const devRatio = earnedPlan ? fact / earnedPlan : 1;
+  const costForecast = Math.round(o.estimate * devRatio);
+  const profitFact = revenue - costForecast;
+  const taxAccrued = Math.round((revenue + o.commission) * TAX_RATE);
+  const taxCredit = Math.round(taxAccrued * TAX_CREDIT_RATE);
+  const investorsSum = o.investors.reduce((s, i) => s + i.sum, 0);
+  const status = o.done === STAGE_TEMPLATE.length ? 'done' : new Date(o.start + 'T00:00:00') > TODAY ? 'soon' : 'active';
+  return { ...o, stages, fact, rest, progress, activeStage: active, finishDate, revenue, profitPlan, profitFact,
+    overrun, costForecast, earnedPlan, taxAccrued, taxCredit, taxToPay: taxAccrued - taxCredit, investorsSum,
+    status, roi: profitFact / costForecast, siteName: SITES.find(s => s.id === o.site).name };
+});
+const STATUS_LABEL = { active: 'В работе', done: 'Сдан', soon: 'Старт скоро' };
+const PAL = {
+  light: { panel:'#fbfaf7', line:'#e2dcd1', lineSoft:'#ece7de', txt:'#1c1a17', dim:'#6b655c', mute:'#9a9283', acc:'#2f7d76', msk:'#b4552f', ok:'#5b8c3e', warn:'#bd852a', dgr:'#b03a34' },
+  dark: { panel:'#1f1d17', line:'#38332a', lineSoft:'#2c2921', txt:'#f0ebe0', dim:'#aaa393', mute:'#7d7666', acc:'#4fb3a6', msk:'#d97a4d', ok:'#8bbb5a', warn:'#e0ad4a', dgr:'#d9615a' }
+};
+const nf = new Intl.NumberFormat('ru-RU');
+const money = v => nf.format(Math.round(v)) + ' ₽';
+const mln = v => (v / 1e6).toFixed(v >= 1e7 ? 1 : 2).replace('.', ',') + ' млн';
+const short = v => Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(1).replace('.', ',') + ' млн' : Math.abs(v) >= 1e3 ? Math.round(v / 1e3) + ' тыс' : nf.format(v);
+const pct = v => (v * 100).toFixed(1).replace('.', ',') + ' %';
+const dateRu = iso => { const d = new Date(iso + 'T00:00:00'); return String(d.getDate()).padStart(2, '0') + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); };
+const dateShort = iso => new Date(iso + 'T00:00:00').toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit' });
+const daysLeft = iso => Math.round((new Date(iso + 'T00:00:00') - TODAY) / 864e5);
+
+class Component extends DCLogic {
+  state = { view: 'dash', theme: 'light', region: 'all', status: 'all', site: 'all', q: '', modal: null, chatInput: '', chat: [{ role: 'a', text: 'Добрый день! Вижу данные по 8 стройкам на 4 площадках в МО и ЛО. Спросите про вложения, сроки, налоги или рентабельность — отвечу цифрами из учёта.' }] };
+
+  P() { return PAL[this.state.theme]; }
+  tone(kind) {
+    const p = this.P();
+    const m = { up: [p.ok, 'ok'], dn: [p.dgr, 'dgr'], wr: [p.warn, 'warn'], ac: [p.acc, 'acc'], msk: [p.msk, 'msk'], nt: [p.dim, null] };
+    const [fg, v] = m[kind] || m.nt;
+    return { chipFg: fg, chipBg: v ? 'var(--' + v + '-soft)' : 'var(--panel-2)' };
+  }
+  pick() {
+    const s = this.state;
+    return OBJECTS.filter(o =>
+      (s.region === 'all' || o.region === s.region) &&
+      (s.status === 'all' || o.status === s.status) &&
+      (s.site === 'all' || o.site === s.site) &&
+      (!s.q || (o.name + o.client + o.id + o.siteName).toLowerCase().includes(s.q.toLowerCase())));
+  }
+  totals(list) {
+    const sum = k => list.reduce((s, o) => s + o[k], 0);
+    const t = { n: list.length, estimate: sum('estimate'), fact: sum('fact'), rest: sum('rest'), revenue: sum('revenue'),
+      commission: sum('commission'), profitPlan: sum('profitPlan'), profitFact: sum('profitFact'), taxAccrued: sum('taxAccrued'),
+      taxCredit: sum('taxCredit'), taxToPay: sum('taxToPay'), investorsSum: sum('investorsSum'), costForecast: sum('costForecast'), overrun: sum('overrun') };
+    t.roi = t.costForecast ? t.profitFact / t.costForecast : 0;
+    t.progress = t.estimate ? t.fact / t.estimate : 0;
+    return t;
+  }
+  monthly(list) {
+    const map = {};
+    list.forEach(o => o.stages.forEach(s => { if (!s.fact) return; const k = s.dateFrom.slice(0, 7); map[k] = (map[k] || 0) + s.fact; }));
+    let acc = 0;
+    return Object.keys(map).sort().map(k => { acc += map[k]; const [y, m] = k.split('-'); return { label: MONTHS[+m - 1] + ' ' + y.slice(2), v: acc }; });
+  }
+  svg(html, style) { return React.createElement('div', { style: Object.assign({ width: '100%' }, style || {}), dangerouslySetInnerHTML: { __html: html } }); }
+
+  areaChart(pts) {
+    const p = this.P(), W = 640, H = 220, pad = { t: 14, r: 10, b: 26, l: 54 };
+    if (!pts.length) return null;
+    const max = Math.max(...pts.map(x => x.v)) * 1.12 || 1;
+    const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+    const X = i => pad.l + (iw * i) / Math.max(pts.length - 1, 1);
+    const Y = v => pad.t + ih - (v / max) * ih;
+    let grid = '', ticks = '';
+    for (let g = 0; g <= 4; g++) {
+      const y = pad.t + (ih / 4) * g;
+      grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="${p.lineSoft}" stroke-width="1"/>`;
+      ticks += `<text x="${pad.l - 9}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="${p.mute}">${short((max / 4) * (4 - g))}</text>`;
+    }
+    const line = pts.map((x, i) => `${i ? 'L' : 'M'}${X(i)},${Y(x.v)}`).join(' ');
+    const area = `${line} L${X(pts.length - 1)},${pad.t + ih} L${X(0)},${pad.t + ih} Z`;
+    const dots = pts.map((x, i) => `<circle cx="${X(i)}" cy="${Y(x.v)}" r="3.4" fill="${p.panel}" stroke="${p.acc}" stroke-width="2"><title>${x.label}: ${money(x.v)}</title></circle>`).join('');
+    const xl = pts.map((x, i) => `<text x="${X(i)}" y="${H - 7}" text-anchor="middle" font-size="10.5" fill="${p.mute}">${x.label}</text>`).join('');
+    return this.svg(`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block" preserveAspectRatio="xMidYMid meet">
+      <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${p.acc}" stop-opacity=".28"/><stop offset="100%" stop-color="${p.acc}" stop-opacity="0"/></linearGradient></defs>
+      ${grid}${ticks}<path d="${area}" fill="url(#ag)"/><path d="${line}" fill="none" stroke="${p.acc}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>${dots}${xl}</svg>`);
+  }
+  barChart(rows, series, h) {
+    const p = this.P(), W = 640, H = h || 250, pad = { t: 14, r: 10, b: 30, l: 54 };
+    if (!rows.length) return null;
+    const max = Math.max(...rows.flatMap(r => series.map(s => r[s.key]))) * 1.12 || 1;
+    const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+    const gw = iw / rows.length, bw = (gw * 0.62) / series.length;
+    let bars = '', grid = '', ticks = '', xl = '';
+    for (let g = 0; g <= 4; g++) {
+      const y = pad.t + (ih / 4) * g;
+      grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="${p.lineSoft}" stroke-width="1"/>`;
+      ticks += `<text x="${pad.l - 9}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="${p.mute}">${short((max / 4) * (4 - g))}</text>`;
+    }
+    rows.forEach((r, i) => {
+      series.forEach((s, j) => {
+        const bh = Math.max((r[s.key] / max) * ih, 1);
+        const x = pad.l + i * gw + gw * 0.19 + j * bw;
+        bars += `<rect x="${x}" y="${pad.t + ih - bh}" width="${bw * 0.86}" height="${bh}" rx="3" fill="${s.color}"><title>${r.full || r.label} — ${s.label}: ${money(r[s.key])}</title></rect>`;
+      });
+      xl += `<text x="${pad.l + i * gw + gw / 2}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="${p.mute}">${r.label}</text>`;
+    });
+    return this.svg(`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block" preserveAspectRatio="xMidYMid meet">${grid}${ticks}${bars}${xl}</svg>`);
+  }
+  donut(items, big, sub) {
+    const p = this.P(), S = 200, R = 82, r = 58, c = S / 2;
+    const total = items.reduce((s, i) => s + i.v, 0) || 1;
+    let a0 = -Math.PI / 2, paths = '';
+    items.forEach(it => {
+      const a1 = a0 + (it.v / total) * Math.PI * 2, big2 = a1 - a0 > Math.PI ? 1 : 0;
+      const pt = (rad, a) => `${c + rad * Math.cos(a)},${c + rad * Math.sin(a)}`;
+      paths += `<path d="M${pt(R, a0)} A${R},${R} 0 ${big2} 1 ${pt(R, a1)} L${pt(r, a1)} A${r},${r} 0 ${big2} 0 ${pt(r, a0)} Z" fill="${it.c}"><title>${it.label}: ${money(it.v)} (${pct(it.v / total)})</title></path>`;
+      a0 = a1;
+    });
+    return this.svg(`<svg viewBox="0 0 ${S} ${S}" style="width:100%;max-height:200px;display:block">${paths}
+      <text x="${c}" y="${c - 3}" text-anchor="middle" font-size="20" font-weight="600" fill="${p.txt}">${big}</text>
+      <text x="${c}" y="${c + 17}" text-anchor="middle" font-size="11" fill="${p.mute}">${sub}</text></svg>`, { maxWidth: '220px' });
+  }
+  bars(items, fmt) {
+    const max = Math.max(...items.map(i => i.v)) || 1;
+    const p = this.P();
+    return items.map(i => ({ label: i.label, value: fmt ? fmt(i.v) : money(i.v), w: Math.max((i.v / max) * 100, 1) + '%', color: i.c || p.acc }));
+  }
+  insights(list) {
+    const out = [];
+    list.forEach(o => {
+      const dev = o.earnedPlan ? o.overrun / o.earnedPlan : 0;
+      if (dev > 0.04) out.push({ lvl: 'r', w: 100 * dev, obj: o.id, title: `Перерасход бюджета: ${o.name}`,
+        text: `Факт закрытых этапов превышает смету на ${pct(dev)} (${money(o.overrun)}). При сохранении темпа итоговая себестоимость составит ${money(o.costForecast)} вместо ${money(o.estimate)}, прибыль снизится на ${money(o.profitPlan - o.profitFact)}. Рекомендую пересогласовать цены с подрядчиком по этапу «${o.activeStage.name}».` });
+      const d = daysLeft(o.activeStage.dateTo);
+      if (o.status !== 'done' && d < 0) out.push({ lvl: 'r', w: 90 - d, obj: o.id, title: `Срыв срока этапа: ${o.name}`,
+        text: `Этап «${o.activeStage.name}» просрочен на ${-d} дн. Готовность этапа — ${pct(o.activeStage.pct)}. Сдвиг переносит сдачу объекта с ${dateRu(o.finishDate)} и создаёт риск по договору с ${o.bank}.` });
+      else if (o.status !== 'done' && d < 21) out.push({ lvl: 'w', w: 60 - d, obj: o.id, title: `Контрольная дата через ${d} дн.: ${o.name}`,
+        text: `Этап «${o.activeStage.name}» должен быть закрыт ${dateRu(o.activeStage.dateTo)}, выполнено ${pct(o.activeStage.pct)}. Остаток к вложению по объекту — ${money(o.rest)}.` });
+      if (o.roi < 0.18) out.push({ lvl: 'w', w: 50, obj: o.id, title: `Низкая рентабельность: ${o.name}`,
+        text: `Прогноз рентабельности ${pct(o.roi)} при целевых 25 %. Основной вклад — рост себестоимости на ${money(o.overrun)}. Вариант компенсации: комиссия за услугу по ипотеке ${money(o.commission)} покрывает ${pct(o.commission / Math.max(o.overrun, 1))} отклонения.` });
+    });
+    SITES.forEach(s => {
+      const crit = s.tasks.filter(t => !t.done && /Электричество|Скважина/.test(t.name));
+      const objs = OBJECTS.filter(o => o.site === s.id && o.status === 'active');
+      if (crit.length && objs.length) out.push({ lvl: 'r', w: 80, title: `Инфраструктура блокирует стройки: ${s.name}`,
+        text: `Не закрыто: ${crit.map(t => t.name).join(', ')}. На площадке ${objs.length} активных объекта, ближайший выход на инженерные сети — ${dateRu(objs[0].activeStage.dateTo)}. Без подключения этап «Инженерные сети» встанет.` });
+    });
+    const t = this.totals(list);
+    out.push({ lvl: 'i', w: 40, title: 'Потребность в финансировании на 90 дней',
+      text: `По план-графику до ${dateRu(new Date(TODAY.getTime() + 90 * 864e5).toISOString().slice(0, 10))} требуется ${money(Math.round(t.rest * 0.42))}. Свободный остаток инвесторских средств — ${money(Math.max(0, t.investorsSum - t.fact))}. Рекомендую открыть транш на ${money(Math.max(0, Math.round(t.rest * 0.42) - Math.max(0, t.investorsSum - t.fact)))}.` });
+    out.push({ lvl: 'g', w: 30, title: 'Комиссия за ипотеку перекрывает отклонения',
+      text: `Начислено комиссий ${money(t.commission)} при суммарном перерасходе ${money(Math.max(t.overrun, 0))}. Итоговая маржа портфеля остаётся положительной: ${pct(t.roi)} против целевых 25 %.` });
+    out.push({ lvl: 'i', w: 25, title: 'Налоговое планирование',
+      text: `Накоплено налога ${money(t.taxAccrued)}, к зачёту ${money(t.taxCredit)}, к уплате ${money(t.taxToPay)}. Авансовый платёж по УСН — до 28 числа месяца, следующего за кварталом.` });
+    return out.sort((a, b) => b.w - a.w);
+  }
+  insightVM(i) {
+    const p = this.P(), c = { r: p.dgr, w: p.warn, g: p.ok, i: p.acc }[i.lvl];
+    return { color: c, title: i.title, text: i.text, hasObj: !!i.obj, open: () => this.setState({ modal: i.obj }) };
+  }
+  aiAnswer(q) {
+    const s = q.toLowerCase(), t = this.totals(OBJECTS);
+    if (/влож|потрат|освоен/.test(s)) return { text: `Всего вложено ${money(t.fact)} из сметы ${money(t.estimate)} — освоено ${pct(t.progress)}. Остаток к вложению: ${money(t.rest)}.`, rows: [
+      { k: 'Московская обл.', v: money(OBJECTS.filter(o => o.region.startsWith('Мос')).reduce((a, o) => a + o.fact, 0)) },
+      { k: 'Ленинградская обл.', v: money(OBJECTS.filter(o => o.region.startsWith('Лен')).reduce((a, o) => a + o.fact, 0)) }] };
+    if (/срок|риск|просроч|задерж|опазд/.test(s)) {
+      const risky = OBJECTS.filter(o => o.status !== 'done' && daysLeft(o.activeStage.dateTo) < 21);
+      return { text: `Под риском ${risky.length} объекта. Рекомендую перенести бригаду отделки с «${OBJECTS[2].name}» — объект сдан, ресурс свободен.`,
+        rows: risky.map(o => { const d = daysLeft(o.activeStage.dateTo); return { k: o.name + ' · ' + o.activeStage.name, v: d < 0 ? 'просрочен ' + -d + ' дн.' : d + ' дн.' }; }) };
+    }
+    if (/налог|усн|фнс/.test(s)) return { text: `УСН 6 % с выручки ${money(t.revenue)} и комиссий ${money(t.commission)}. Ближайший авансовый платёж — до 28 октября.`, rows: [
+      { k: 'Накопленный налог', v: money(t.taxAccrued) }, { k: 'К зачёту', v: money(t.taxCredit) }, { k: 'К уплате', v: money(t.taxToPay) }] };
+    if (/рентабель|маржа|roi|доходн/.test(s)) {
+      const sorted = [...OBJECTS].sort((a, b) => a.roi - b.roi);
+      return { text: `Средняя рентабельность портфеля — ${pct(t.roi)}. Худший результат у «${sorted[0].name}» — перерасход ${money(sorted[0].overrun)} на закрытых этапах.`,
+        rows: sorted.slice(0, 3).map(o => ({ k: o.name, v: pct(o.roi) })) };
+    }
+    if (/сколько.*нужн|финансир|транш|деньг|бюджет/.test(s)) return { text: `До конца года по план-графику потребуется ${money(Math.round(t.rest * 0.72))}. Свободный остаток средств инвесторов — ${money(Math.max(0, t.investorsSum - t.fact))}. Дефицит ${money(Math.max(0, Math.round(t.rest * 0.72) - Math.max(0, t.investorsSum - t.fact)))} — предлагаю привлечь транш в сентябре.`, rows: [] };
+    if (/комисс|ипотек/.test(s)) return { text: `Комиссия за услугу по ипотеке начислена по ${OBJECTS.length} сделкам: ${money(t.commission)} (5 % от суммы одобрения ${money(t.revenue)}). Это ${pct(t.commission / (t.profitFact + t.commission))} совокупного дохода компании.`, rows: [] };
+    if (/площад|инфраструктур|электрич|скважин/.test(s)) return { text: 'Критично: в КП «Заречье» нет электричества и воды, а два объекта уже стартовали.',
+      rows: SITES.map(x => ({ k: x.name, v: x.tasks.filter(y => !y.done).length + ' задач' })).filter(x => !x.v.startsWith('0')) };
+    if (/прибыл/.test(s)) return { text: `Плановая прибыль по сметам ${money(t.profitPlan)}, прогноз с учётом отклонений ${money(t.profitFact)}. Плюс комиссии ${money(t.commission)}, минус налог ${money(t.taxToPay)} → к распределению ${money(t.profitFact + t.commission - t.taxToPay)}.`, rows: [] };
+    return { text: `Ключевые показатели: вложено ${money(t.fact)}, остаток ${money(t.rest)}, прогноз прибыли ${money(t.profitFact)}, рентабельность ${pct(t.roi)}. Уточните вопрос — могу разложить по объекту, площадке, банку или инвестору.`, rows: [] };
+  }
+  ask(q) {
+    const a = this.aiAnswer(q);
+    this.setState(s => ({ chat: [...s.chat, { role: 'u', text: q }, { role: 'a', text: a.text, rows: a.rows }], chatInput: '' }));
+  }
+  exportCsv() {
+    const head = ['ID','Объект','Площадка','Регион','Клиент','Дата сделки','Старт','Сдача','Этап','Смета','Факт вложений','Остаток','Сумма ипотеки','Комиссия','Прибыль план','Прибыль прогноз','Накопленный налог','Налог к зачёту','Вложения инвесторов','Рентабельность %'];
+    const rows = this.pick().map(o => [o.id,o.name,o.siteName,o.region,o.client,o.dealDate,o.start,o.finishDate,o.activeStage.name,o.estimate,o.fact,o.rest,o.mortgage,o.commission,o.profitPlan,o.profitFact,o.taxAccrued,o.taxCredit,o.investorsSum,(o.roi*100).toFixed(1)]);
+    const csv = '\ufeff' + [head, ...rows].map(r => r.map(c => '"' + c + '"').join(';')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'svodnaya-tablica-2026-08-18.csv';
+    a.click();
+  }
+  cell(text, o) { return Object.assign({ text, align: 'left', justify: 'flex-start', plain: true, weight: 400, color: 'var(--txt)' }, o || {}); }
+  num(text, o) { return this.cell(text, Object.assign({ align: 'right', justify: 'flex-end' }, o || {})); }
+  statusChip(o) {
+    const t = this.tone(o.status === 'done' ? 'up' : o.status === 'active' ? 'ac' : 'nt');
+    return { label: STATUS_LABEL[o.status], chipBg: t.chipBg, chipFg: t.chipFg };
+  }
+  barColor(v) { const p = this.P(); return v > 0.66 ? p.ok : v > 0.33 ? p.acc : p.warn; }
+
+  renderVals() {
+    const p = this.P(), st = this.state, list = this.pick(), t = this.totals(list);
+    const open = id => () => this.setState({ modal: id });
+    const nav = (id, name, badge) => ({ id, name, badge, go: () => this.setState({ view: id, modal: null }),
+      bg: st.view === id ? 'var(--acc-soft)' : 'transparent', fg: st.view === id ? 'var(--txt)' : 'var(--txt-dim)',
+      ring: st.view === id ? 'inset 0 0 0 1px var(--acc)' : 'none', dot: st.view === id ? p.acc : 'var(--line)' });
+    const riskCount = OBJECTS.filter(o => o.status !== 'done' && daysLeft(o.activeStage.dateTo) < 21).length;
+    const TITLES = { dash: ['Дашборд', 'Обзор по всем объектам · обновлено только что'], summary: ['Сводная таблица', 'Вложения, прибыль, налоги и рентабельность'],
+      finance: ['Финансы и налоги', 'Смета, факт, комиссии за ипотеку, УСН'], objects: ['Стройки', 'Реестр объектов, этапы и контрольные даты'],
+      sites: ['Площадки', 'Инфраструктура: что сделано и что нет'], investors: ['Инвесторы', 'Структура финансирования портфеля'], ai: ['ИИ-аналитик', 'Риски, прогнозы и диалог с данными'] };
+    const region = (v, label, dot) => ({ label, dot, go: () => this.setState({ region: v }),
+      bg: st.region === v ? 'var(--panel-2)' : 'transparent', fg: st.region === v ? 'var(--txt)' : 'var(--txt-dim)' });
+
+    const V = {
+      theme: st.theme, themeLabel: st.theme === 'dark' ? 'Светлая тема' : 'Тёмная тема',
+      toggleTheme: () => this.setState(s => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
+      pageTitle: TITLES[st.view][0], pageCrumb: TITLES[st.view][1],
+      q: st.q, onSearch: e => this.setState({ q: e.target.value }),
+      status: st.status, onStatus: e => this.setState({ status: e.target.value }),
+      site: st.site, onSite: e => this.setState({ site: e.target.value }),
+      siteOptions: SITES.map(s => ({ id: s.id, name: s.name })),
+      shownCount: list.length, totalCount: OBJECTS.length,
+      exportCsv: () => this.exportCsv(), goAi: () => this.setState({ view: 'ai', modal: null }),
+      stop: e => e.stopPropagation(), closeModal: () => this.setState({ modal: null }),
+      navGroups: [
+        { label: 'Аналитика', items: [nav('dash', 'Дашборд'), nav('summary', 'Сводная таблица'), nav('finance', 'Финансы и налоги')] },
+        { label: 'Операционка', items: [nav('objects', 'Стройки', riskCount), nav('sites', 'Площадки'), nav('investors', 'Инвесторы')] },
+        { label: 'Интеллект', items: [nav('ai', 'ИИ-аналитик')] }
+      ],
+      regionPills: [region('all', 'Все регионы', 'var(--line)'), region('Московская обл.', 'Москва и МО', p.msk), region('Ленинградская обл.', 'Петербург и ЛО', p.acc)],
+      isDash: st.view === 'dash', isSummary: st.view === 'summary', isFinance: st.view === 'finance',
+      isObjects: st.view === 'objects', isSites: st.view === 'sites', isInvestors: st.view === 'investors', isAi: st.view === 'ai'
+    };
+
+    const kpi = (label, val, valSub, foot, chip, kind, accent) => Object.assign({ label, val, valSub: valSub || '', foot, chip, accent: accent || p.acc }, this.tone(kind));
+
+    if (V.isDash) {
+      const byRegion = [{ label: 'Московская', v: list.filter(o => o.region.startsWith('Мос')).reduce((s, o) => s + o.fact, 0), c: p.msk },
+                        { label: 'Ленинградская', v: list.filter(o => o.region.startsWith('Лен')).reduce((s, o) => s + o.fact, 0), c: p.acc }];
+      const skyline = seed => [26,44,18,58,34,50,22,64,30,42,20,54,28,38].map((h, i) => ({ h: (h + (seed * 7 * (i % 3)) % 18) + '%' }));
+      const mo = list.filter(o => o.region.startsWith('Мос')), lo = list.filter(o => o.region.startsWith('Лен'));
+      V.kpis = [
+        kpi('Общая сумма вложений', mln(t.fact), '', 'из сметы ' + mln(t.estimate), pct(t.progress) + ' освоено', 'ac', p.acc),
+        kpi('Остаток вложений', mln(t.rest), '', 'до завершения ' + t.n + ' объектов', list.filter(o => o.status === 'active').length + ' в активной фазе', 'nt', p.msk),
+        kpi('Планируемая прибыль', mln(t.profitFact), '', 'план по смете ' + mln(t.profitPlan), (t.profitFact >= t.profitPlan ? '▲ ' : '▼ ') + mln(Math.abs(t.profitFact - t.profitPlan)), t.profitFact >= t.profitPlan ? 'up' : 'dn', p.ok),
+        kpi('Средняя рентабельность', pct(t.roi), '', 'чистая прибыль / себестоимость', 'цель — 25 %', t.roi >= .25 ? 'up' : t.roi >= .18 ? 'wr' : 'dn', p.warn)
+      ];
+      V.regionTiles = [
+        { kicker: 'Москва и Московская область', title: 'Истра · Наро-Фоминск', sub: mo.length + ' объекта · ' + new Set(mo.map(o => o.site)).size + ' площадки', value: mln(byRegion[0].v), valueSub: 'вложено', color: p.msk, tint: 'linear-gradient(160deg,var(--msk-soft),transparent 62%)', skyline: skyline(1) },
+        { kicker: 'Санкт-Петербург и Ленинградская область', title: 'Всеволожск · Синявино', sub: lo.length + ' объекта · ' + new Set(lo.map(o => o.site)).size + ' площадки', value: mln(byRegion[1].v), valueSub: 'вложено', color: p.acc, tint: 'linear-gradient(160deg,var(--acc-soft),transparent 62%)', skyline: skyline(2) }
+      ];
+      V.totalFactMln = mln(t.fact);
+      V.areaChart = this.areaChart(this.monthly(list));
+      V.regionDonut = this.donut(byRegion.map(b => ({ label: b.label, v: b.v, c: b.c })), mln(t.fact), 'вложено');
+      V.regionLegend = byRegion.map(b => ({ label: b.label + ' обл.', value: mln(b.v), color: b.c }));
+      V.estimateChart = this.barChart(list.map(o => ({ label: o.id.replace('OB-', '№'), full: o.name, estimate: o.estimate, fact: o.fact })),
+        [{ key: 'estimate', label: 'Смета', color: p.line }, { key: 'fact', label: 'Факт вложений', color: p.acc }], 250);
+      V.topInsights = this.insights(list).slice(0, 4).map(i => this.insightVM(i));
+      V.deadlineCols = [{ label: 'Объект', align: 'left' }, { label: 'Площадка', align: 'left' }, { label: 'Текущий этап', align: 'left' }, { label: 'Сдача этапа', align: 'left' }, { label: 'Осталось', align: 'left' }, { label: 'Освоено', align: 'right' }, { label: 'Готовность', align: 'left' }];
+      V.deadlineRows = [...list].filter(o => o.status !== 'done').sort((a, b) => new Date(a.activeStage.dateTo) - new Date(b.activeStage.dateTo)).slice(0, 5).map(o => {
+        const d = daysLeft(o.activeStage.dateTo);
+        const tn = this.tone(d < 0 ? 'dn' : d < 21 ? 'wr' : 'nt');
+        return { onClick: open(o.id), cursor: 'pointer', cells: [
+          this.cell(o.name, { weight: 600, sub: o.id + ' · ' + o.client }),
+          this.cell(o.siteName), 
+          this.cell(o.activeStage.name, { dot: true, dotColor: o.status === 'done' ? p.ok : p.acc }),
+          this.cell(dateRu(o.activeStage.dateTo)),
+          this.cell(d < 0 ? 'просрочен на ' + -d + ' дн.' : d + ' дн.', { plain: false, chip: true, chipBg: tn.chipBg, chipFg: tn.chipFg }),
+          this.num(money(o.fact)),
+          this.cell(pct(o.progress), { bar: true, barW: o.progress * 100 + '%', barColor: this.barColor(o.progress), color: 'var(--txt-mute)' })
+        ] };
+      });
+    }
+
+    if (V.isSummary) {
+      V.kpis = [
+        kpi('Вложено факт', mln(t.fact), '', 'по выбранным объектам', t.n + ' объектов', 'ac', p.acc),
+        kpi('Прибыль прогноз', mln(t.profitFact), '', 'налог к уплате ' + mln(t.taxToPay), pct(t.roi) + ' ROI', t.profitFact > 0 ? 'up' : 'dn', p.ok),
+        kpi('Средства инвесторов', mln(t.investorsSum), '', 'привлечено под стройки', pct(t.investorsSum / t.fact) + ' от вложений', 'nt', p.msk),
+        kpi('Комиссия за ипотеку', mln(t.commission), '', 'услуга по одобрению', pct(t.commission / t.revenue) + ' от сделок', 'up', p.warn)
+      ];
+      V.summaryCols = [{ label: 'Объект', align: 'left' }, { label: 'Вложения факт', align: 'right' }, { label: 'Остаток', align: 'right' }, { label: 'Планируемая прибыль', align: 'right' }, { label: 'Накопленный налог', align: 'right' }, { label: 'Налог к зачёту', align: 'right' }, { label: 'Вложения инвесторов', align: 'right' }, { label: 'Комиссия', align: 'right' }, { label: 'Рентабельность', align: 'right' }];
+      V.summaryRows = list.map(o => ({ onClick: open(o.id), cursor: 'pointer', cells: [
+        this.cell(o.name, { weight: 600, sub: o.id + ' · ' + o.siteName }),
+        this.num(money(o.fact)), this.num(money(o.rest), { color: 'var(--txt-mute)' }),
+        this.num(money(o.profitFact), { color: o.profitFact >= 0 ? p.ok : p.dgr }),
+        this.num(money(o.taxAccrued)), this.num(money(o.taxCredit), { color: 'var(--txt-mute)' }),
+        this.num(money(o.investorsSum)), this.num(money(o.commission)),
+        this.num(pct(o.roi), { weight: 600, color: o.roi >= .25 ? p.ok : o.roi >= .18 ? 'var(--txt)' : p.dgr })
+      ] }));
+      V.summaryFoot = [{ text: 'ИТОГО · ' + t.n + ' объектов', align: 'left', color: 'var(--txt)' },
+        { text: money(t.fact), align: 'right', color: 'var(--txt)' }, { text: money(t.rest), align: 'right', color: 'var(--txt)' },
+        { text: money(t.profitFact), align: 'right', color: t.profitFact >= 0 ? p.ok : p.dgr },
+        { text: money(t.taxAccrued), align: 'right', color: 'var(--txt)' }, { text: money(t.taxCredit), align: 'right', color: 'var(--txt)' },
+        { text: money(t.investorsSum), align: 'right', color: 'var(--txt)' }, { text: money(t.commission), align: 'right', color: 'var(--txt)' },
+        { text: pct(t.roi), align: 'right', color: 'var(--txt)' }];
+      V.roiBars = this.bars([...list].sort((a, b) => b.roi - a.roi).map(o => ({ label: o.name, v: o.roi, c: o.roi >= .25 ? p.ok : o.roi >= .18 ? p.warn : p.dgr })), pct);
+      V.taxKv = [{ k: 'Накопленный налог', v: money(t.taxAccrued), color: 'var(--txt)' }, { k: 'Налог к зачёту', v: '−' + money(t.taxCredit), color: p.ok }, { k: 'К уплате', v: money(t.taxToPay), color: 'var(--txt)' }];
+      V.taxBars = this.bars(list.map(o => ({ label: o.id + ' · ' + o.name, v: o.taxToPay })));
+    }
+
+    if (V.isFinance) {
+      V.kpis = [
+        kpi('Смета по всем объектам', mln(t.estimate), '', 'плановая себестоимость', t.n + ' объектов', 'nt', p.acc),
+        kpi('Факт вложений', mln(t.fact), '', 'отклонение ' + (t.overrun >= 0 ? '+' : '') + short(t.overrun) + ' ₽', t.overrun > 0 ? 'перерасход' : 'экономия', t.overrun > 0 ? 'dn' : 'up', p.msk),
+        kpi('Комиссия за ипотеку', mln(t.commission), '', 'начислено по сделкам', '5 % от суммы', 'up', p.ok),
+        kpi('Налог к уплате', mln(t.taxToPay), '', 'начислено ' + mln(t.taxAccrued) + ', зачёт ' + mln(t.taxCredit), 'УСН 6 %', 'wr', p.warn)
+      ];
+      V.financeChart = this.barChart(list.map(o => ({ label: o.id.replace('OB-', '№'), full: o.name, estimate: o.estimate, fact: o.fact, rest: o.rest })),
+        [{ key: 'estimate', label: 'Смета', color: p.line }, { key: 'fact', label: 'Факт', color: p.acc }, { key: 'rest', label: 'Остаток', color: p.warn }], 260);
+      V.flowBars = this.bars([
+        { label: 'Выручка по договорам', v: t.revenue, c: p.acc },
+        { label: 'Комиссия за услугу по ипотеке', v: t.commission, c: p.msk },
+        { label: 'Себестоимость строек (прогноз)', v: t.costForecast, c: p.warn },
+        { label: 'Налог к уплате', v: t.taxToPay, c: p.dgr },
+        { label: 'Чистая прибыль', v: t.profitFact + t.commission - t.taxToPay, c: p.ok }]);
+      V.roiText = pct(t.roi);
+      V.dealCols = [{ label: 'Объект', align: 'left' }, { label: 'Клиент / банк', align: 'left' }, { label: 'Дата сделки', align: 'left' }, { label: 'Сумма ипотеки', align: 'right' }, { label: 'Смета', align: 'right' }, { label: 'Факт', align: 'right' }, { label: 'Комиссия', align: 'right' }, { label: 'Прибыль план', align: 'right' }, { label: 'Прибыль прогноз', align: 'right' }, { label: 'Δ', align: 'right' }];
+      V.dealRows = list.map(o => ({ onClick: open(o.id), cursor: 'pointer', cells: [
+        this.cell(o.name, { weight: 600, sub: o.id + ' · ' + o.type }),
+        this.cell(o.client, { weight: 600, sub: o.bank }), this.cell(dateRu(o.dealDate)),
+        this.num(money(o.mortgage)), this.num(money(o.estimate)), this.num(money(o.fact)), this.num(money(o.commission)),
+        this.num(money(o.profitPlan), { color: 'var(--txt-mute)' }),
+        this.num(money(o.profitFact), { color: o.profitFact >= 0 ? p.ok : p.dgr }),
+        this.num((o.profitFact - o.profitPlan >= 0 ? '+' : '') + short(o.profitFact - o.profitPlan), { color: o.profitFact - o.profitPlan >= 0 ? p.ok : p.dgr })
+      ] }));
+      V.dealFoot = [{ text: 'ИТОГО', align: 'left', color: 'var(--txt)' }, { text: '', align: 'left' }, { text: '', align: 'left' },
+        { text: money(t.revenue), align: 'right', color: 'var(--txt)' }, { text: money(t.estimate), align: 'right', color: 'var(--txt)' },
+        { text: money(t.fact), align: 'right', color: 'var(--txt)' }, { text: money(t.commission), align: 'right', color: 'var(--txt)' },
+        { text: money(t.profitPlan), align: 'right', color: 'var(--txt-mute)' },
+        { text: money(t.profitFact), align: 'right', color: t.profitFact >= 0 ? p.ok : p.dgr },
+        { text: short(t.profitFact - t.profitPlan), align: 'right', color: t.profitFact - t.profitPlan >= 0 ? p.ok : p.dgr }];
+    }
+
+    if (V.isObjects) {
+      V.objCols = [{ label: 'Объект', align: 'left' }, { label: 'Статус', align: 'left' }, { label: 'Дата сделки', align: 'left' }, { label: 'Старт', align: 'left' }, { label: 'Вложения', align: 'right' }, { label: 'Остаток', align: 'right' }, { label: 'Текущий этап', align: 'left' }, { label: 'Сдача этапа', align: 'left' }, { label: 'Сдача объекта', align: 'left' }, { label: 'Готовность', align: 'left' }];
+      V.objRows = list.map(o => ({ onClick: open(o.id), cursor: 'pointer', cells: [
+        this.cell(o.name, { weight: 600, sub: o.id + ' · ' + o.client + ' · ' + o.type }),
+        this.cell(STATUS_LABEL[o.status], { dot: true, dotColor: o.status === 'done' ? p.ok : o.status === 'active' ? p.acc : p.mute }),
+        this.cell(dateRu(o.dealDate)), this.cell(dateRu(o.start)),
+        this.num(money(o.fact), { sub: 'смета ' + short(o.estimate) }),
+        this.num(money(o.rest), { color: 'var(--txt-mute)' }),
+        this.cell(o.status === 'done' ? 'Объект сдан' : o.activeStage.name),
+        this.cell(o.status === 'done' ? '—' : dateRu(o.activeStage.dateTo)), this.cell(dateRu(o.finishDate)),
+        this.cell(pct(o.progress), { bar: true, barW: o.progress * 100 + '%', barColor: this.barColor(o.progress), color: 'var(--txt-mute)' })
+      ] }));
+      V.objCards = list.map(o => {
+        const s = this.statusChip(o);
+        return { name: o.name, meta: o.id + ' · ' + o.siteName, status: s.label, chipBg: s.chipBg, chipFg: s.chipFg,
+          kv: [{ k: 'Вложено', v: short(o.fact) + ' ₽', color: 'var(--txt)' }, { k: 'Остаток', v: short(o.rest) + ' ₽', color: 'var(--txt)' },
+               { k: 'Прибыль прогноз', v: short(o.profitFact) + ' ₽', color: o.profitFact >= 0 ? p.ok : p.dgr }, { k: 'Рентабельность', v: pct(o.roi), color: 'var(--txt)' }],
+          stage: o.status === 'done' ? 'Объект сдан' : o.activeStage.name, progress: pct(o.progress),
+          barW: o.progress * 100 + '%', barColor: this.barColor(o.progress), open: open(o.id) };
+      });
+    }
+
+    if (V.isSites) {
+      const allTasks = SITES.flatMap(s => s.tasks.map(x => ({ ...x, site: s.name })));
+      const openTasks = allTasks.filter(x => !x.done).sort((a, b) => a.date.localeCompare(b.date));
+      V.kpis = [
+        kpi('Площадок в работе', String(SITES.length), '', 'Московская и Ленинградская обл.', SITES.reduce((a, s) => a + s.ours, 0) + ' строек', 'ac', p.acc),
+        kpi('Работ выполнено', String(allTasks.filter(x => x.done).length), '/ ' + allTasks.length, 'по подготовке территорий', pct(allTasks.filter(x => x.done).length / allTasks.length), 'up', p.ok),
+        kpi('Открытых задач', String(openTasks.length), '', 'по инфраструктуре площадок', openTasks.filter(x => daysLeft(x.date) < 60).length + ' срочных', 'wr', p.warn),
+        kpi('Ближайший дедлайн', dateShort(openTasks[0].date), '', openTasks[0].site, daysLeft(openTasks[0].date) + ' дн.', 'nt', p.msk)
+      ];
+      V.siteCards = SITES.map(s => {
+        const objs = OBJECTS.filter(o => o.site === s.id);
+        const done = s.tasks.filter(x => x.done).length, ready = done / s.tasks.length;
+        const isMsk = s.region.startsWith('Мос');
+        const tn = this.tone(ready === 1 ? 'up' : ready >= .6 ? 'wr' : 'dn');
+        return { name: s.name, address: s.address, code: isMsk ? 'МО' : 'ЛО', color: isMsk ? p.msk : p.acc,
+          tint: isMsk ? 'var(--msk-soft)' : 'var(--acc-soft)', ready: done + '/' + s.tasks.length + ' готово', chipBg: tn.chipBg, chipFg: tn.chipFg,
+          kv: [{ k: 'Участков всего', v: String(s.plots) }, { k: 'Наших строек', v: String(objs.length) }, { k: 'Вложено', v: short(objs.reduce((a, o) => a + o.fact, 0)) + ' ₽' }],
+          readyPct: pct(ready), readyW: ready * 100 + '%',
+          tasks: s.tasks.map(x => ({ name: x.name, mark: x.done ? '✓' : '', when: x.done ? dateShort(x.date) : 'план ' + dateShort(x.date),
+            boxBg: x.done ? p.ok : 'transparent', boxBorder: x.done ? p.ok : 'var(--line)', color: x.done ? 'var(--txt-dim)' : 'var(--txt)' })),
+          objects: objs.map(o => ({ name: o.name, progress: pct(o.progress), dot: o.status === 'done' ? p.ok : o.status === 'active' ? p.acc : p.mute, open: open(o.id) })) };
+      });
+      V.taskCols = [{ label: 'Работа', align: 'left' }, { label: 'Площадка', align: 'left' }, { label: 'Плановая дата', align: 'left' }, { label: 'Осталось', align: 'left' }, { label: 'Статус', align: 'left' }];
+      V.taskRows = openTasks.map(x => {
+        const d = daysLeft(x.date), tn = this.tone(d < 45 ? 'dn' : d < 120 ? 'wr' : 'nt');
+        return { cursor: 'default', cells: [this.cell(x.name, { weight: 600 }), this.cell(x.site), this.cell(dateRu(x.date)), this.cell(d + ' дн.'),
+          this.cell(d < 45 ? 'Требует внимания' : d < 120 ? 'В графике' : 'Запланировано', { plain: false, chip: true, chipBg: tn.chipBg, chipFg: tn.chipFg })] };
+      });
+    }
+
+    if (V.isInvestors) {
+      const map = {};
+      OBJECTS.forEach(o => o.investors.forEach(i => {
+        map[i.name] = map[i.name] || { name: i.name, sum: 0, objs: [] };
+        map[i.name].sum += i.sum;
+        map[i.name].objs.push({ id: o.id, name: o.name, sum: i.sum, roi: o.roi, status: o.status });
+      }));
+      const inv = Object.values(map).sort((a, b) => b.sum - a.sum);
+      const total = inv.reduce((s, i) => s + i.sum, 0);
+      const COLORS = [p.acc, p.msk, p.ok, p.warn];
+      V.kpis = [
+        kpi('Привлечено средств', mln(total), '', 'от ' + inv.length + ' источников', OBJECTS.length + ' строек', 'ac', p.acc),
+        kpi('Средний чек инвестора', mln(total / inv.length), '', 'на одного участника', 'портфель', 'nt', p.msk),
+        kpi('Доходность портфеля', pct(this.totals(OBJECTS).roi), '', 'средняя по стройкам', 'выше депозита', 'up', p.ok),
+        kpi('Доля своих средств', pct((map['Собственные средства'] ? map['Собственные средства'].sum : 0) / total), '', 'финансовая независимость', short(map['Собственные средства'] ? map['Собственные средства'].sum : 0) + ' ₽', 'nt', p.warn)
+      ];
+      V.investorDonut = this.donut(inv.map((i, k) => ({ label: i.name, v: i.sum, c: COLORS[k % 4] })), mln(total), 'привлечено');
+      V.investorLegend = inv.map((i, k) => ({ label: i.name, value: mln(i.sum), color: COLORS[k % 4] }));
+      V.invCols = [{ label: 'Инвестор', align: 'left' }, { label: 'Объект', align: 'left' }, { label: 'Сумма', align: 'right' }, { label: 'Рентабельность', align: 'right' }, { label: 'Статус', align: 'left' }];
+      V.invRows = inv.flatMap(i => i.objs.map((o, k) => ({ onClick: open(o.id), cursor: 'pointer', cells: [
+        k === 0 ? this.cell(i.name, { weight: 600, sub: 'всего ' + short(i.sum) + ' ₽' }) : this.cell('↳', { color: 'var(--txt-mute)' }),
+        this.cell(o.name), this.num(money(o.sum)),
+        this.num(pct(o.roi), { color: o.roi >= .25 ? p.ok : 'var(--txt)' }),
+        this.cell(STATUS_LABEL[o.status], { dot: true, dotColor: o.status === 'done' ? p.ok : o.status === 'active' ? p.acc : p.mute })
+      ] })));
+    }
+
+    if (V.isAi) {
+      const ins = this.insights(list);
+      V.kpis = [
+        kpi('Критичных рисков', String(ins.filter(i => i.lvl === 'r').length), '', 'требуют решения сейчас', 'высокий приоритет', 'dn', p.dgr),
+        kpi('Предупреждений', String(ins.filter(i => i.lvl === 'w').length), '', 'сроки и рентабельность', 'средний', 'wr', p.warn),
+        kpi('Обработано данных', String(OBJECTS.length * 7 + SITES.length * 7), 'записей', 'этапы, сметы, чек-листы площадок', 'модель обновлена', 'ac', p.acc),
+        kpi('Прогноз маржи портфеля', pct(t.roi), '', 'с учётом текущих отклонений', '±1,4 п.п.', 'nt', p.ok)
+      ];
+      V.aiStamp = 'Сформировано ' + new Date().toLocaleString('ru-RU', { day: '2-digit', month: 'long', hour: '2-digit', minute: '2-digit' });
+      V.allInsights = ins.map(i => this.insightVM(i));
+      V.chat = st.chat.map(m => ({ text: m.text, rows: m.rows || [], hasRows: !!(m.rows && m.rows.length),
+        align: m.role === 'u' ? 'flex-end' : 'flex-start', bg: m.role === 'u' ? p.acc : 'var(--panel-2)',
+        fg: m.role === 'u' ? '#fff' : 'var(--txt)', border: m.role === 'u' ? p.acc : 'var(--line)' }));
+      V.suggestions = ['Сколько всего вложено?', 'Какие объекты рискуют по срокам?', 'Покажи налоги', 'Где самая низкая рентабельность?', 'Сколько денег нужно до конца года?']
+        .map(q => ({ text: q, ask: () => this.ask(q) }));
+      V.chatInput = st.chatInput;
+      V.onChatInput = e => this.setState({ chatInput: e.target.value });
+      V.onChatKey = e => { if (e.key === 'Enter' && e.target.value.trim()) this.ask(e.target.value.trim()); };
+      V.sendChat = () => { if (st.chatInput.trim()) this.ask(st.chatInput.trim()); };
+    }
+
+    if (st.modal) {
+      const o = OBJECTS.find(x => x.id === st.modal);
+      if (o) {
+        const s = this.statusChip(o);
+        const d = daysLeft(o.activeStage.dateTo);
+        V.modal = {
+          name: o.name, meta: o.id + ' · ' + o.type + ' · ' + o.siteName + ', ' + o.district,
+          status: s.label, chipBg: s.chipBg, chipFg: s.chipFg,
+          kvGroups: [
+            { items: [{ k: 'Дата сделки', v: dateRu(o.dealDate), color: 'var(--txt)' }, { k: 'Старт строительства', v: dateRu(o.start), color: 'var(--txt)' },
+                      { k: 'Сдача объекта (план)', v: dateRu(o.finishDate), color: 'var(--txt)' }, { k: 'Клиент / банк', v: o.client, sub: o.bank, color: 'var(--txt)' }] },
+            { items: [{ k: 'Смета', v: money(o.estimate), color: 'var(--txt)' }, { k: 'Факт вложений', v: money(o.fact), color: 'var(--txt)' },
+                      { k: 'Остаток вложений', v: money(o.rest), color: 'var(--txt)' }, { k: 'Сумма ипотеки', v: money(o.mortgage), color: 'var(--txt)' }] },
+            { items: [{ k: 'Планируемая прибыль', v: money(o.profitFact), color: o.profitFact >= 0 ? p.ok : p.dgr },
+                      { k: 'Комиссия за ипотеку', v: money(o.commission), color: 'var(--txt)' },
+                      { k: 'Налог накопл. / к зачёту', v: short(o.taxAccrued) + ' / ' + short(o.taxCredit) + ' ₽', color: 'var(--txt)' },
+                      { k: 'Рентабельность', v: pct(o.roi), color: o.roi >= .25 ? p.ok : o.roi >= .18 ? 'var(--txt)' : p.dgr }] }
+          ],
+          progress: pct(o.progress), progressW: o.progress * 100 + '%',
+          stages: o.stages.map(x => {
+            const tn = this.tone(x.status === 'active' ? 'ac' : x.fact > x.plan ? 'dn' : 'up');
+            return { name: x.name, dates: dateShort(x.dateFrom) + ' — ' + dateShort(x.dateTo) + (x.status === 'active' ? (daysLeft(x.dateTo) < 0 ? ' · просрочен на ' + -daysLeft(x.dateTo) + ' дн.' : ' · осталось ' + daysLeft(x.dateTo) + ' дн.') : ''),
+              dot: x.status === 'done' ? p.ok : x.status === 'active' ? p.acc : 'var(--line)',
+              ring: x.status === 'active' ? '0 0 0 4px ' + (this.state.theme === 'dark' ? '#4fb3a626' : '#2f7d7620') : 'none',
+              hasChip: x.status !== 'plan', chip: x.status === 'active' ? pct(x.pct) : (x.fact > x.plan ? '+' : '') + short(x.fact - x.plan) + ' ₽',
+              chipBg: tn.chipBg, chipFg: tn.chipFg,
+              money: x.status === 'plan' ? 'план ' + money(x.plan) : money(x.fact) + ' / ' + money(x.plan),
+              moneyColor: x.status === 'plan' ? 'var(--txt-mute)' : 'var(--txt)',
+              hasBar: x.status !== 'plan', barW: x.pct * 100 + '%', barColor: x.status === 'done' ? p.ok : p.acc };
+          }),
+          investors: this.bars(o.investors.map((i, k) => ({ label: i.name, v: i.sum, c: k ? p.msk : p.acc }))),
+          aiText: o.status === 'done'
+            ? `Объект закрыт. Итоговая себестоимость ${money(o.fact)} против сметы ${money(o.estimate)} (${o.fact > o.estimate ? 'перерасход' : 'экономия'} ${money(Math.abs(o.fact - o.estimate))}). Чистая прибыль ${money(o.profitFact)}, рентабельность ${pct(o.roi)}.`
+            : `Прогноз завершения — ${dateRu(d < 0 ? addDays(o.finishDate, -d) : o.finishDate)}${d < 0 ? ', сдвиг ' + -d + ' дн. от плана (' + dateRu(o.finishDate) + ') из-за этапа «' + o.activeStage.name + '»' : ', в рамках план-графика'}. Ожидаемая себестоимость ${money(o.costForecast)} при смете ${money(o.estimate)}. Остаток к финансированию — ${money(o.rest)}, ближайшая потребность ${money(Math.round(o.rest * 0.35))} в течение 30 дней. Рентабельность ${pct(o.roi)}${o.roi >= .25 ? ' — в пределах цели.' : ' — ниже цели в 25 %, требуется контроль закупок.'}`
+        };
+      }
+    }
+    return V;
+  }
+}
+</script>
+</body>
+</html>

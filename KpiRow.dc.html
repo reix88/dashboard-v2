@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
+  <sc-for list="{{ items }}" as="k" hint-placeholder-count="4">
+    <div style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px 15px;position:relative;overflow:hidden">
+      <div style="position:absolute;left:0;top:0;width:100%;height:3px;background:{{ k.accent }}"></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-mute)">{{ k.label }}</div>
+      <div style="font-size:27px;font-weight:600;letter-spacing:-1px;margin:12px 0 8px;font-variant-numeric:tabular-nums;color:var(--txt)">{{ k.val }}<span style="font-size:14px;color:var(--txt-mute);font-weight:500;letter-spacing:0"> {{ k.valSub }}</span></div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--txt-mute)">
+        <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:{{ k.chipBg }};color:{{ k.chipFg }};white-space:nowrap">{{ k.chip }}</span>
+        <span style="text-wrap:pretty">{{ k.foot }}</span>
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:140},&quot;items&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;Array&lt;{label:string,val:string,valSub?:string,foot:string,chip:string,chipBg:string,chipFg:string,accent:string}&gt;&quot;}}"></script>
+</body>
+</html>
